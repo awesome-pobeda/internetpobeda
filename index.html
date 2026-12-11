@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ИНТЕРНЕТ ПОБЕДА — интернетпобеда.рф</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #f4f6fa;
+    color: #1a1a2e;
+  }
+
+  .site-header {
+    background: #1a1a2e;
+    color: #fff;
+    padding: 0.6rem 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.85rem;
+  }
+  .site-header .logo { font-weight: 700; letter-spacing: 0.05em; }
+  .site-header .domain { color: #aaa; font-size: 0.75rem; }
+
+  .hero {
+    background: #fff;
+    padding: 2.5rem 1.5rem 2rem;
+    text-align: center;
+    border-bottom: 1px solid #e0e4ef;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 8vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: #1a1a2e;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .hero h1 .highlight {
+    display: inline-block;
+    background: #eaf6ff;
+    color: #1a8fe3;
+    padding: 0 0.3em;
+    border-radius: 6px;
+  }
+
+  .counter-block {
+    margin-top: 1.5rem;
+    text-align: center;
+    line-height: 1.3;
+  }
+  .counter-label {
+    font-size: clamp(0.75rem, 2.5vw, 0.9rem);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #888;
+  }
+  .counter-num {
+    display: block;
+    font-size: clamp(1.2rem, 4.5vw, 2rem);
+    font-weight: 900;
+    color: #1a1a2e;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+    margin: 0.2rem 0;
+  }
+  .counter-suffix {
+    font-size: clamp(0.75rem, 2.5vw, 0.9rem);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #888;
+  }
+
+  .block {
+    background: #fff;
+    margin: 1rem;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  .block h2 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 1.1rem;
+  }
+
+  .why-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .why-list li {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    border-left: 3px solid #1a8fe3;
+    padding-left: 0.8rem;
+  }
+
+  .why-list li a { color: #1a8fe3; }
+
+  /* meme cards */
+  .meme-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .meme-card {
+    background: #f4f6fa;
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    border-left: 4px solid #1a8fe3;
+  }
+
+  .meme-card .top {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #888;
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+  }
+
+  .meme-card .bottom { font-weight: 700; }
+
+  .cat-meme {
+    background: #1a1a2e;
+    border-radius: 12px;
+    padding: 1.2rem;
+    margin-bottom: 1rem;
+    font-family: monospace;
+    color: #7dd3fc;
+    font-size: 0.78rem;
+    line-height: 1.6;
+    white-space: pre;
+    overflow-x: auto;
+  }
+
+  /* protocols */
+  .protocols {
+    margin: 1rem;
+    border-radius: 16px;
+    background: #1a1a2e;
+    padding: 1.5rem;
+    color: #fff;
+  }
+
+  .protocols h2 { font-size: 1.2rem; font-weight: 800; margin-bottom: 1rem; }
+
+  .protocol-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .protocol-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    font-size: 0.88rem;
+    line-height: 1.4;
+    color: #ccc;
+  }
+
+  .pb {
+    background: #1a8fe3;
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 0.15rem;
+    font-family: monospace;
+    flex-shrink: 0;
+    min-width: 70px;
+    text-align: center;
+  }
+  .pb.g { background: #27ae60; }
+  .pb.r { background: #e74c3c; }
+  .pb.y { background: #f39c12; color: #000; }
+
+  footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    font-size: 0.75rem;
+    color: #aaa;
+    background: #fff;
+    border-top: 1px solid #e0e4ef;
+    margin-top: 1rem;
+  }
+
+  .blue { color: #1a8fe3; background: #eaf6ff; padding: 0 0.2em; border-radius: 4px; }
+</style>
+</head>
+<body><a href="https://xn--80abjcabr4bblkjye.xn--p1ai/cdn-cgi/content?id=HanPXpyVwCFgf44rqmtwPuoU1S17Gn8PAwxRjSSL3VM-1773082365.3549433-1.0.1.1-GM9ujGM1hbTWHnMfP0G_yAsJf8N3QRsMJEb207jEQQk" aria-hidden="true" rel="nofollow noopener" style="display: none !important; visibility: hidden !important"></a>
+
+
+
+<div class="hero">
+  <h1>
+    2026 — это год<br>очередной<br>
+    <span class="highlight">ИНТЕРНЕТ ПОБЕДЫ 🌐</span>
+  </h1>
+  <div class="counter-block">
+    <div class="counter-label">ИНТЕРНЕТ ПОБЕДА УЖЕ</div>
+    <span class="counter-num" id="counter">...</span>
+    <div class="counter-suffix">ЛЕТ!</div>
+  </div>
+</div>
+
+<!-- ПОЧЕМУ -->
+<div class="block">
+  <h2>Почему 2026 — это год Интернета?</h2>
+  <ol class="why-list">
+    <li>Котики в интернете никуда не делись. И не планируют. 🐱</li>
+    <li>У нас <a href="#">появился ИИ</a> УРААА 🎉🎉🎉 — теперь спрашивать глупости можно анонимно и без осуждения</li>
+    <li>Можно заказать пиццу не разговаривая с людьми 🍕 Это и есть прогресс</li>
+    <li>Все вокруг думают что вы умный 🧠 (просто умеете гуглить)</li>
+    <li>Можно работать из любой точки мира 🌍 (и не работать из любой точки мира — тоже)</li>
+    <li>А ещё смотреть стримы людей которые смотрят стримы людей которые смотрят стримы 🎮 (джва года ждал)</li>
+  </ol>
+</div>
+
+<!-- КОТИК + МЕМЫ -->
+<div class="block">
+  <h2>Всё ещё не в интернете? — <span class="blue">кабель передерни!</span></h2>
+  <div class="cat-meme">    /\_____/\
+   /  o   o  \
+  ( ==  ^  == )    &lt;-- этот котик
+   )         (          существует только
+  (           )          в интернете
+ ( (  )   (  ) )
+(__(__)___(__)__)
+
+  ERROR: CAT_NOT_FOUND outside internet
+  STATUS: 404 Offline</div>
+
+  <div class="meme-cards">
+    <div class="meme-card">
+      <div class="top">Без интернета:</div>
+      <div class="bottom">«Может, книгу почитать?» → читает обложку → идёт в интернет 📚</div>
+    </div>
+    <div class="meme-card">
+      <div class="top">С интернетом:</div>
+      <div class="bottom">«Быстро проверю одну вещь» → 4 часа ютуба → сон в 3 ночи 🌙</div>
+    </div>
+    <div class="meme-card">
+      <div class="top">Котиков в интернете:</div>
+      <div class="bottom">Больше чем звёзд во вселенной. Это официальная статистика. 🐈</div>
+    </div>
+  </div>
+</div>
+
+<!-- ПРОТОКОЛЫ -->
+<div class="protocols">
+  <h2>📡 Новые протоколы победы</h2>
+  <ul class="protocol-list">
+    <li>
+      <span class="pb g">HTTP/3</span>
+      <span><strong style="color:#fff">HyperText Transfer Protocol v3</strong> — теперь на QUIC вместо TCP. Преимущество: страница котика грузится на 12мс быстрее. Это важно.</span>
+    </li>
+    <li>
+      <span class="pb">TCP/IP</span>
+      <span><strong style="color:#fff">Transmission Control Protocol</strong> — гарантирует доставку каждого пакета. Каждого котика. Каждого мема. С 1983 года. Не подводил.</span>
+    </li>
+    <li>
+      <span class="pb y">DNS</span>
+      <span><strong style="color:#fff">Domain Name System</strong> — превращает «интернетпобеда.рф» в реальный IP. Без DNS вы бы набирали 46.247.109.234 вместо котиков. Представьте.</span>
+    </li>
+    <li>
+      <span class="pb g">TLS 1.3</span>
+      <span><strong style="color:#fff">Transport Layer Security</strong> — шифрует всё. Ваши котики едут до вас в бронированном фургоне. Никто не увидит.</span>
+    </li>
+    <li>
+      <span class="pb">WebSocket</span>
+      <span><strong style="color:#fff">RFC 6455</strong> — постоянное соединение с сервером. Позволяет серверу написать первым. Сервер, конечно, не пишет. Но мог бы.</span>
+    </li>
+    <li>
+      <span class="pb r">IPv6</span>
+      <span><strong style="color:#fff">Internet Protocol v6</strong> — 340 ундециллионов адресов. Хватит на каждого котика, каждую вкладку и ещё останется.</span>
+    </li>
+  </ul>
+</div>
+
+<!-- БАЗА -->
+<div class="block" style="text-align:center">
+  <h2>Идём смотреть <span class="blue">БАЗУ</span>:</h2>
+  <p style="margin-top:0.8rem;font-size:0.9rem;color:#555;line-height:1.6">
+    Если ты читаешь это — ты уже <strong>в интернете</strong>.<br>
+    Поздравляем. Котики ждут. Вкладки не закрывай. 🫖<br><br>
+    <a href="https://ru.wikipedia.org/wiki/Интернет" target="_blank" style="color:#1a8fe3;font-weight:700;font-size:0.95rem">→ Смотреть базу на Википедии</a>
+  </p>
+  <div style="font-size:5rem;margin-top:1rem">🌐</div>
+</div>
+
+<footer>
+  © 2026 <strong>интернетпобеда.рф</strong> — Победа с ♥ и стабильным Wi-Fi<br>
+  Ни один офлайн при создании этого сайта не пострадал<br><br>
+  <a href="https://t.me/dxrkfuture" target="_blank" style="color:#1a8fe3;font-weight:700;text-decoration:none">✈️ @dxrkfuture</a>
+</footer>
+
+<script>
+  function tick() {
+    const start = new Date('1983-01-01T00:00:00Z');
+    const diff = (Date.now() - start) / (1000 * 60 * 60 * 24 * 365.25);
+    document.getElementById('counter').textContent = diff.toFixed(13);
+    requestAnimationFrame(tick);
+  }
+  tick();
+</script>
+
+</body>
+</html>
